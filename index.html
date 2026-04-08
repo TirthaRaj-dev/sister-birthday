@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday DIDIVAII!</title>
+    <style>
+        :root {
+            /* Aesthetic Color Palette */
+            --header-pink: #f9dbe0;
+            --main-pink: #ff9fb4;
+            --heart-red: rgba(255, 105, 180, 0.7); /* Deep pink/red for text and icons */
+            --soft-gold: #f4e195;
+            --text-color: #555;
+            --shadow: rgba(0,0,0,0.1);
+        }
+
+        /* --- Fundamental Reset and Background Setup --- */
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            width: 100%;
+            overflow-x: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-color);
+            position: relative;
+        }
+
+        /* Main Page Gradient Background */
+        body {
+            /* An aesthetic, soft gradient */
+            background: linear-gradient(180deg, #fff2f5 0%, #ffe0e9 100%);
+            text-align: center;
+        }
+
+        /* --- THE HEART RAIN CANVAS --- */
+        #heartRainCanvas {
+            position: fixed; /* Fixed so it's always in the background */
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1; /* Puts the hearts behind the content */
+            pointer-events: none; /* Allows user to click things ON TOP of the rain */
+        }
+
+        /* --- Content Styling --- */
+        .content-container {
+            position: relative;
+            z-index: 1; /* Pushes content above the canvas */
+            max-width: 1100px;
+            margin: 0 auto;
+            padding-bottom: 50px;
+        }
+
+        /* Header and Birthday Text */
+        header {
+            padding: 70px 20px;
+            color: #d81b60; /* Deep pink text */
+            text-shadow: 1px 1px 1px rgba(255, 255, 255, 0.7);
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin: 0;
+            font-family: 'Georgia', serif;
+            letter-spacing: -1px;
+        }
+
+        header p {
+            font-size: 1.3rem;
+            margin-top: 10px;
+            opacity: 0.9;
+        }
+
+        /* Section Styling */
+        section {
+            padding: 40px 20px;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            color: #e91e63;
+            margin-bottom: 30px;
+            font-family: 'Georgia', serif;
+        }
+
+        /* --- The Photo Gallery --- */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            padding: 0 10px;
+        }
+
+        .photo-card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.06);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Aesthetic overlay on hover */
+        .photo-card::after {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255, 182, 193, 0.1);
+            opacity: 0;
+            transition: opacity 0.4s;
+            pointer-events: none;
+        }
+
+        .photo-card:hover {
+            transform: translateY(-8px) scale(1.03);
+            box-shadow: 0 18px 40px rgba(0,0,0,0.12);
+        }
+        
+        .photo-card:hover::after {
+            opacity: 1;
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .photo-card p {
+            margin: 0;
+            font-size: 1.1rem;
+            font-style: italic;
+            color: #666;
+        }
+
+        /* --- Interactive Surprise Button --- */
+        #surprise-area {
+            margin: 60px 0;
+            padding: 20px;
+        }
+
+        button {
+            background-color: var(--heart-red);
+            color: white;
+            border: none;
+            padding: 16px 36px;
+            font-size: 1.3rem;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(233, 30, 99, 0.4);
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background-color: #d81b60;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(233, 30, 99, 0.5);
+        }
+
+        button:active {
+            transform: translateY(1px);
+        }
+
+        #message {
+            margin-top: 30px;
+            font-size: 1.7rem;
+            font-weight: bold;
+            color: #d81b60;
+            opacity: 0;
+            transition: opacity 0.8s ease-in-out, transform 0.8s;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            display: none; /* Use JS to show and set opacity */
+        }
+
+        #message.show {
+            display: block;
+            opacity: 1;
+            transform: translateY(10px);
+        }
+
+        /* --- Footer --- */
+        footer {
+            margin-top: 40px;
+            padding: 30px;
+            font-style: italic;
+            color: #d81b60;
+            border-top: 1px solid rgba(233, 30, 99, 0.1);
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 600px) {
+            h1 { font-size: 2.5rem; }
+            .gallery { gap: 15px; }
+            .photo-card img { height: 200px; }
+            button { font-size: 1.1rem; padding: 14px 28px; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="heartRainCanvas"></canvas>
+
+    <audio id="bdayMusic" loop>
+        <source src="music2.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="content-container">
+        <header>
+            <h1>Happy Birthday, DIDIVAII! 🎈</h1>
+            <p>To the best sister ever goes to you only 😁</p>
+        </header>
+
+        <section>
+            <h2>Our Best Memories</h2>
+            <div class="gallery">
+                <div class="photo-card">
+                    <img src="img_bday2.jpeg "alt="Memory 1 (Rename in code!)">
+                    <p>Remember this day? ❤️ After a long fight 🤭 </p>
+                </div>
+                <div class="photo-card">
+                    <img src="img_bday1.jpeg" alt="Memory 2 (Rename in code!)">
+                    <p>The best time ever!🥰😍</p>
+                </div>
+                <div class="photo-card">
+                    <img src="img_bday3.jpeg" alt="Memory 3 (Rename in code!)">
+                    <p>Partners in crime.🤩</p>
+                </div>
+            </div>
+        </section>
+
+        <div id="surprise-area">
+            <button onclick="revealSurprise()">A Special Birthday Wish...</button>
+            <div id="message"></div>
+        </div>
+
+        <footer>
+            <p>Made with ❤️ by your favourite vaiyaa... </p>
+        </footer>
+    </div>
+
+    <script>
+        /* 1. HEART RAIN CODE (CANVAS) */
+        const canvas = document.getElementById('heartRainCanvas');
+        const ctx = canvas.getContext('2d');
+
+        // Make canvas fill the screen
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        // Aesthetic colors for the hearts
+        const heartColors = [
+            'rgba(255, 182, 193, 0.5)',  /* Light Pink */
+            'rgba(255, 105, 180, 0.4)',  /* Hot Pink (semi-transparent) */
+            'rgba(244, 208, 63, 0.3)',   /* Soft Gold */
+            'rgba(255, 255, 255, 0.6)'   /* White */
+        ];
+
+        // Heart Object Constructor
+        function Heart() {
+            this.x = Math.random() * canvas.width;
+            this.y = Math.random() * canvas.height;
+            this.size = Math.random() * 8 + 5; // Size between 5 and 13
+            this.speedY = Math.random() * 1.5 + 0.5; // Slow drift down
+            this.color = heartColors[Math.floor(Math.random() * heartColors.length)];
+            this.wiggle = Math.random() * 1.5; // Slight side-to-side drift
+            this.wiggleSpeed = Math.random() * 0.03;
+            this.time = Math.random() * 100;
+        }
+
+        // Draws a single heart shape
+        Heart.prototype.draw = function() {
+            ctx.fillStyle = this.color;
+            ctx.beginPath();
+            const x = this.x + Math.sin(this.time) * this.wiggle;
+            const y = this.y;
+            const s = this.size;
+            
+            // Traditional canvas heart path
+            ctx.moveTo(x, y + s / 4);
+            ctx.quadraticCurveTo(x, y, x + s / 4, y);
+            ctx.quadraticCurveTo(x + s / 2, y, x + s / 2, y + s / 4);
+            ctx.quadraticCurveTo(x + s / 2, y, x + s * 3/4, y);
+            ctx.quadraticCurveTo(x + s, y, x + s, y + s / 4);
+            ctx.quadraticCurveTo(x + s, y + s / 2, x + s / 2, y + s * 3/4);
+            ctx.quadraticCurveTo(x, y + s / 2, x, y + s / 4);
+            ctx.fill();
+        };
+
+        // Updates heart's position
+        Heart.prototype.update = function() {
+            this.y += this.speedY;
+            this.time += this.wiggleSpeed;
+
+            // If it falls off the bottom, start it at the top again
+            if (this.y > canvas.height + this.size) {
+                this.y = -this.size;
+                this.x = Math.random() * canvas.width;
+            }
+        };
+
+        // Create the hearts array
+        const hearts = [];
+        const heartCount = 60; // How dense the rain is
+        for (let i = 0; i < heartCount; i++) {
+            hearts.push(new Heart());
+        }
+
+        // Animation loop
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height); // Clear last frame
+            for (let i = 0; i < hearts.length; i++) {
+                hearts[i].update();
+                hearts[i].draw();
+            }
+            requestAnimationFrame(animate); // Draw next frame
+        }
+        animate(); // Start the loop
+
+
+        /* 2. BIRTHDAY WISH SURPRISE CODE */
+        const wishes = [
+            "To the person who has been there for every high, every low, and every questionable fashion choice in between. Happy birthday to my first friend and forever sister. ✨",
+            "You aren’t just my sister; you’re my heart’s home. Wishing you a year as beautiful and radiant as the soul you are..",
+            "Growing up with you was the greatest gift I never had to ask for. May your day be filled with all the love you give to everyone else",
+            "Happy birthday! I was going to get you a really expensive gift, but then I remembered that having me as a sibling is priceless. You're welcome!🤩 🌟",
+            "Please stay forver with me 🥺",
+            "Cheers to another trip around the sun with my favorite person. 🥂✨🎂",
+            "Wishing you a day as wonderful as you are!"
+        ];
+
+        let messageVisible = false;
+
+        function revealSurprise() {
+            const msgDiv = document.getElementById('message');
+            
+            // Starts the music when the button is clicked
+            document.getElementById('bdayMusic').play();
+            
+            if(!messageVisible) {
+                msgDiv.style.display = 'block';
+                const randomWish = wishes[Math.floor(Math.random() * wishes.length)];
+                msgDiv.innerText = randomWish;
+                
+                // Triggers the aesthetic fade-in
+                setTimeout(() => {
+                    msgDiv.classList.add('show');
+                }, 10);
+                
+                messageVisible = true;
+            } else {
+                // Change the message even if it's visible
+                const randomWish = wishes[Math.floor(Math.random() * wishes.length)];
+                msgDiv.innerText = randomWish;
+            }
+        }
+    </script>
+</body>
+</html>
