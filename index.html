@@ -47,32 +47,56 @@
         section { padding: 40px 20px; }
         h2 { font-size: 2.2rem; color: #e91e63; margin-bottom: 30px; font-family: 'Georgia', serif; }
 
+        /* --- POLAROID GALLERY --- */
         .gallery {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 25px; padding: 0 10px;
+            gap: 40px; 
+            padding: 20px;
+            perspective: 1000px; /* Adds 3D depth */
         }
 
         .photo-card {
-            background: white; padding: 20px; border-radius: 15px;
-            box-shadow: 0 12px 30px rgba(0,0,0,0.06);
-            transition: transform 0.4s ease, box-shadow 0.4s ease;
-            position: relative; overflow: hidden;
+            background: white; 
+            padding: 15px 15px 40px 15px; /* Bottom padding makes it look like a Polaroid */
+            border-radius: 4px; /* Sharper corners for real photo look */
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             cursor: pointer;
+            position: relative;
+            animation: float 4s ease-in-out infinite; /* Makes them float gently */
         }
 
-        .photo-card:hover { transform: translateY(-8px) scale(1.03); box-shadow: 0 18px 40px rgba(0,0,0,0.12); }
+        /* Tiliting the cards slightly */
+        .photo-card:nth-child(odd) { transform: rotate(-3deg); animation-delay: 0.5s; }
+        .photo-card:nth-child(even) { transform: rotate(3deg); animation-delay: 1s; }
+
+        .photo-card:hover { 
+            transform: translateY(-15px) rotate(0deg) scale(1.05); 
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            z-index: 10;
+        }
 
         .photo-card img {
             width: 100%;
             height: 280px;
-            object-fit: contain; /* Prevents cropping on mobile */
-            border-radius: 10px;
-            margin-bottom: 15px;
-            background: #fff;
+            object-fit: contain;
+            border: 1px solid #eee;
+            background: #fafafa;
         }
 
-        .photo-card p { margin: 0; font-size: 1.1rem; font-style: italic; color: #666; }
+        .photo-card p { 
+            margin-top: 15px; 
+            font-size: 1.1rem; 
+            font-family: 'Brush Script MT', cursive, sans-serif; /* Handwriting style for Polaroid */
+            color: #444; 
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(-2deg); }
+            50% { transform: translateY(-10px) rotate(2deg); }
+            100% { transform: translateY(0px) rotate(-2deg); }
+        }
 
         /* --- LIGHTBOX (THE POP-OUT) --- */
         #lightbox {
@@ -110,6 +134,7 @@
             margin-top: 30px; font-size: 1.7rem; font-weight: bold;
             color: #d81b60; opacity: 0; transition: opacity 0.8s ease-in-out, transform 0.8s;
             max-width: 700px; margin-left: auto; margin-right: auto; display: none;
+            padding: 0 20px;
         }
 
         #message.show { display: block; opacity: 1; transform: translateY(10px); }
@@ -120,6 +145,7 @@
             h1 { font-size: 2.5rem; }
             .photo-card img { height: 250px; }
             button { font-size: 1.1rem; padding: 14px 28px; }
+            .gallery { gap: 25px; }
         }
     </style>
 </head>
@@ -147,11 +173,11 @@
             <div class="gallery">
                 <div class="photo-card" onclick="openLightbox(this)">
                     <img src="img_bday2.jpeg" alt="Memory 1">
-                    <p>Remember this day? ❤️ After a long fight 🤭 </p>
+                    <p>Remember this day? ❤️</p>
                 </div>
                 <div class="photo-card" onclick="openLightbox(this)">
                     <img src="img_bday1.jpeg" alt="Memory 2">
-                    <p>The best time ever!🥰😍</p>
+                    <p>The best time ever!🥰</p>
                 </div>
                 <div class="photo-card" onclick="openLightbox(this)">
                     <img src="img_bday3.jpeg" alt="Memory 3">
